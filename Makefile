@@ -15,7 +15,8 @@ SRC 	= 	src/secured.c \
 			src/delete_adress.c \
 			src/hash.c \
 			src/add_adress.c \
-			src/ht_search.c
+			src/ht_search.c \
+			src/ht_delete.c
 
 OBJ = 	$(SRC:.c=.o)
 
