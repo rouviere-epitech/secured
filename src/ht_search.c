@@ -21,7 +21,7 @@ char *ht_search(hashtable_t *ht, char *key)
         return NULL;
     current = ht->table[index];
     while (current) {
-        if (strcmp(current->key, key) == 0) {
+        if (current->hash_value == hash_val) {
             return current->value;
         }
         current = current->next;
