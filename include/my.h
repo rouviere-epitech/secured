@@ -40,5 +40,6 @@ int hash(char *key, int len);
 int my_put_nbr(int nb);
 int my_putstr(char const *str);
 int my_putchar(char c);
+int my_strlen(char const *str);
 
 #endif /* BOOTSTRAP_H */
