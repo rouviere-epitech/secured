@@ -34,13 +34,12 @@ static node_t *create_node(const char *value, int hash_value)
     return node;
 }
 
-static int handle_collision(node_t *head, node_t *new, char *key, char *value,
-    int len)
+static int handle_collision(node_t *head, node_t *new, char *value, int hash)
 {
     node_t *cur = head;
 
     while (cur) {
-        if (cur->hash_value == hash(key, len)) {
+        if (cur->hash_value == hash) {
             free(cur->value);
             cur->value = strdup(value);
             free_node(new);
@@ -75,5 +74,5 @@ int ht_insert(hashtable_t *ht, char *key, char *value)
         ht->table[index] = new;
         return 0;
     }
-    return handle_collision(ht->table[index], new, key, value, ht->len);
+    return handle_collision(ht->table[index], new, value, hash(key, ht->len));
 }
