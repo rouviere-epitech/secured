@@ -22,6 +22,5 @@ hashtable_t *new_hashtable(int (*hash)(char *, int), int len)
         table->table[i] = NULL;
     table->len = len;
     table->hash = hash;
-    printf("address book created\n");
     return table;
 }
