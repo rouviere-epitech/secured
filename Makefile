@@ -12,8 +12,7 @@ LIB = libhashtable.a
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude -g3
 
-SRC 	= 	src/secured.c \
-			src/create_adress.c \
+SRC 	=	src/create_adress.c \
 			src/delete_adress.c \
 			src/hash.c \
 			src/add_adress.c \
