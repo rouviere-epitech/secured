@@ -24,6 +24,12 @@ static node_t *create_node(const char *key, const char *value)
         return NULL;
     node->key = strdup(key);
     node->value = strdup(value);
+    if (!node->key || !node->value) {
+        free(node->key);
+        free(node->value);
+        free(node);
+        return NULL;
+    }
     node->hash_value = 0;
     node->next = NULL;
     return node;
@@ -40,12 +46,13 @@ static int handle_collision(node_t *head, node_t *new, char *key, char *value)
             free_node(new);
             return 0;
         }
-        if (!cur->next)
-            break;
+        if (!cur->next) {
+            cur->next = new;
+            return 0;
+        }
         cur = cur->next;
     }
-    cur->next = new;
-    return 0;
+    return 84;
 }
 
 int ht_insert(hashtable_t *ht, char *key, char *value)
@@ -58,13 +65,15 @@ int ht_insert(hashtable_t *ht, char *key, char *value)
         return 84;
     hash_val = ht->hash(key, ht->len);
     index = hash_val % ht->len;
+    if (index < 0 || index >= ht->len)
+        return 84;
     new = create_node(key, value);
     if (!new)
         return 84;
     new->hash_value = hash_val;
-    if (!ht->table) {
-        ht->table = &new;
+    if (!ht->table[index]) {
+        ht->table[index] = new;
         return 0;
     }
-    return handle_collision(*ht->table, new, key, value);
+    return handle_collision(ht->table[index], new, key, value);
 }
