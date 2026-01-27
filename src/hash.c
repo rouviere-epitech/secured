@@ -9,9 +9,12 @@
 
 int hash(char *key, int len)
 {
-    unsigned int hash = 0;
+    int hash_value = 0;
 
+    (void)len;
     for (int i = 0; key[i] != '\0'; i++)
-        hash = hash * 131 + key[i];
-    return hash % len;
+        hash_value = hash_value * 31 + key[i];
+    if (hash_value < 0)
+        return (-hash_value);
+    return hash_value;
 }
