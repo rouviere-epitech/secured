@@ -24,7 +24,6 @@ int find_and_delete(node_t *current, char *key, hashtable_t *ht, int index)
     while (current != NULL) {
         if (current->hash_value == ht->hash(key, ht->len)) {
             rely_chained_list(prev, ht, index, current);
-            free(current->key);
             free(current->value);
             free(current);
             return 0;
