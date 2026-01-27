@@ -15,7 +15,6 @@
 // Struct chained list
 typedef struct node_s {
     int hash_value;
-    char *key;
     char *value;
     struct node_s *next;
 } node_t;

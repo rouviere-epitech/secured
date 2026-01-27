@@ -14,7 +14,6 @@ void delete_table(node_t *current)
     while (current != NULL){
         temp = current;
         current = current->next;
-        free(temp->key);
         free(temp->value);
         free(temp);
     }

@@ -11,40 +11,36 @@ static void free_node(node_t *node)
 {
     if (!node)
         return;
-    free(node->key);
     free(node->value);
     free(node);
 }
 
-static node_t *create_node(const char *key, const char *value, int hash_value)
+static node_t *create_node(const char *value, int hash_value)
 {
     node_t *node = malloc(sizeof(node_t));
-    char *key_copy = NULL;
     char *value_copy = NULL;
 
     if (!node)
         return NULL;
-    key_copy = strdup(key);
     value_copy = strdup(value);
-    if (!key_copy || !value_copy) {
-        free(key_copy);
+    if (!value_copy) {
         free(value_copy);
         free(node);
         return NULL;
     }
-    node->key = key_copy;
     node->value = value_copy;
     node->hash_value = hash_value;
     node->next = NULL;
     return node;
 }
 
-static int handle_collision(node_t *head, node_t *new, char *key, char *value)
+static int handle_collision(node_t *head, node_t *new, char *key, char *value,
+    int len)
 {
     node_t *cur = head;
 
     while (cur) {
-        if (strcmp(cur->key, key) == 0) {
+        if (cur->hash_value == hash(key, len)) {
             free(cur->value);
             cur->value = strdup(value);
             free_node(new);
@@ -71,7 +67,7 @@ int ht_insert(hashtable_t *ht, char *key, char *value)
     index = hash_val % ht->len;
     if (index < 0 || index >= ht->len)
         return 84;
-    new = create_node(key, value, hash_val);
+    new = create_node(value, hash_val);
     if (!new)
         return 84;
     new->hash_value = hash_val;
@@ -79,5 +75,5 @@ int ht_insert(hashtable_t *ht, char *key, char *value)
         ht->table[index] = new;
         return 0;
     }
-    return handle_collision(ht->table[index], new, key, value);
+    return handle_collision(ht->table[index], new, key, value, ht->len);
 }
