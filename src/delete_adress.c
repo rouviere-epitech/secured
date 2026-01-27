@@ -31,5 +31,4 @@ void delete_hashtable(hashtable_t *ht)
     }
     free(ht->table);
     free(ht);
-    printf("address book deleted\n");
 }
