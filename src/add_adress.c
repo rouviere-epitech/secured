@@ -16,21 +16,25 @@ static void free_node(node_t *node)
     free(node);
 }
 
-static node_t *create_node(const char *key, const char *value)
+static node_t *create_node(const char *key, const char *value, int hash_value)
 {
     node_t *node = malloc(sizeof(node_t));
+    char *key_copy = NULL;
+    char *value_copy = NULL;
 
     if (!node)
         return NULL;
-    node->key = strdup(key);
-    node->value = strdup(value);
-    if (!node->key || !node->value) {
-        free(node->key);
-        free(node->value);
+    key_copy = strdup(key);
+    value_copy = strdup(value);
+    if (!key_copy || !value_copy) {
+        free(key_copy);
+        free(value_copy);
         free(node);
         return NULL;
     }
-    node->hash_value = 0;
+    node->key = key_copy;
+    node->value = value_copy;
+    node->hash_value = hash_value;
     node->next = NULL;
     return node;
 }
@@ -67,7 +71,7 @@ int ht_insert(hashtable_t *ht, char *key, char *value)
     index = hash_val % ht->len;
     if (index < 0 || index >= ht->len)
         return 84;
-    new = create_node(key, value);
+    new = create_node(key, value, hash_val);
     if (!new)
         return 84;
     new->hash_value = hash_val;
