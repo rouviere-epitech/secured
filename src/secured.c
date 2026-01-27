@@ -18,6 +18,9 @@ int main(void)
     printf("Looking for \"%s\" : \"%s\"\n", "Kratos", ht_search(ht, "Kratos"));
     printf("Looking for \"%s\" : \"%s\"\n", "<3", ht_search(ht, "<3"));
     printf("Looking for \"%s\" : \"%s\"\n", "</3", ht_search(ht, "</3"));
+    ht_delete(ht, "<3");
+    printf("Looking for \"%s\" : \"%s\"\n", "<3", ht_search(ht, "<3"));
+    printf("Looking for \"%s\" : \"%s\"\n", "</3", ht_search(ht, "</3"));
     delete_hashtable(ht);
     return 0;
 }
