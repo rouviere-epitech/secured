@@ -5,9 +5,7 @@
 ## Create a makefile
 ##
 
-NAME = secured
-
-LIB = libhashtable.a
+NAME = libhashtable.a
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude -g3
@@ -28,8 +26,7 @@ OBJ = 	$(SRC:.c=.o)
 all:	$(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) -o $@ $(OBJ)
-	ar rc $(LIB) $(OBJ)
+	ar rc $(NAME) $(OBJ)
 
 clean:
 	$(RM) $(OBJ)
