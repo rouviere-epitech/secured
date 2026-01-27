@@ -37,4 +37,8 @@ char *ht_search(hashtable_t *ht, char *key);
 void ht_dump(hashtable_t *ht);
 int hash(char *key, int len);
 
+int my_put_nbr(int nb);
+int my_putstr(char const *str);
+int my_putchar(char c);
+
 #endif /* BOOTSTRAP_H */
