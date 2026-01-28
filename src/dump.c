@@ -13,7 +13,9 @@ void ht_dump(hashtable_t *ht)
 
     for (int u = 0; u < ht->len; u++) {
         current = ht->table[u];
-        printf("[%d]:\n", u);
+        write(1, "[", 1);
+        my_put_nbr(u);
+        write(1, "]:\n", 3);
         while (current) {
             my_putstr("> ");
             my_put_nbr(current->hash_value);
